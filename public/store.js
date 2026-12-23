@@ -93,6 +93,24 @@ function setDrawerOpen(open) {
     if (open) document.querySelector(".close-drawer").focus();
 }
 
+const themeToggle = document.querySelector(".theme-toggle");
+const savedTheme = localStorage.getItem("studio-supply-theme");
+
+function setTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    themeToggle.textContent = isDark ? "☀" : "☾";
+    themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+    themeToggle.title = `Switch to ${isDark ? "light" : "dark"} theme`;
+}
+
+setTheme(savedTheme === "dark" ? "dark" : "light");
+themeToggle.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(theme);
+    localStorage.setItem("studio-supply-theme", theme);
+});
+
 document.querySelector("#product-grid").addEventListener("click", (event) => {
     const addButton = event.target.closest("[data-add]");
     if (addButton) {

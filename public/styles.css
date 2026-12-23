@@ -131,6 +131,48 @@ h1 em, h2 em { color: #7a806f; font-weight: 500; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid #697860; outline-offset: 3px; }
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #1b1d1a;
+    --ink: #eeeee7;
+    --muted: #a4a79d;
+    --line: #383b35;
+    --green: #aab79e;
+}
+html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
+html[data-theme="dark"] .announcement { background: #30362d; color: #d3ddc9; }
+html[data-theme="dark"] .site-header { border-bottom-color: var(--line); }
+html[data-theme="dark"] .main-nav,
+html[data-theme="dark"] .hero-description,
+html[data-theme="dark"] .section-intro,
+html[data-theme="dark"] .story-copy > p:not(.eyebrow),
+html[data-theme="dark"] .newsletter > p:not(.eyebrow):not(.newsletter-message) { color: var(--muted); }
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] h1 em,
+html[data-theme="dark"] h2 em { color: var(--green); }
+html[data-theme="dark"] .shop-section { background: #222420; }
+html[data-theme="dark"] .shop-toolbar { border-color: var(--line); }
+html[data-theme="dark"] .filter-chip,
+html[data-theme="dark"] .filter-chip span,
+html[data-theme="dark"] .product-category,
+html[data-theme="dark"] .results-count,
+html[data-theme="dark"] .site-footer p,
+html[data-theme="dark"] .site-footer > span { color: #a4a79d; }
+html[data-theme="dark"] .search-field input,
+html[data-theme="dark"] .shop-controls select { color: var(--ink); }
+html[data-theme="dark"] .product-image-wrap { background: #30322d; }
+html[data-theme="dark"] .product-badge { background: rgba(31, 33, 29, .9); color: #d5dfcb; }
+html[data-theme="dark"] .favorite-button { background: rgba(31, 33, 29, .85); color: var(--ink); }
+html[data-theme="dark"] .quick-add { background: rgba(31, 33, 29, .95); color: var(--ink); }
+html[data-theme="dark"] .newsletter { background: #292d26; }
+html[data-theme="dark"] .newsletter input { border-color: #454940; background: #1f211e; color: var(--ink); }
+html[data-theme="dark"] .newsletter-message { color: var(--green); }
+html[data-theme="dark"] .bag-count { background: #383b35; }
+html[data-theme="dark"] .drawer-count,
+html[data-theme="dark"] .cart-line p,
+html[data-theme="dark"] .tax-note { color: #a4a79d; }
+html[data-theme="dark"] .shipping-note { background: #30362d; color: #d3ddc9; }
+html[data-theme="dark"] .main-nav.is-open { background: var(--paper); }
 @media (max-width: 800px) {
     .site-header { height: 65px; padding: 0 5%; }
     .main-nav { gap: 18px; margin-left: 0; font-size: 10px; }
