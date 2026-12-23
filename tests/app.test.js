@@ -5,21 +5,16 @@ const request = require("supertest");
 
 const app = require("../app");
 
-// Test 1: Homepage availability
-test("Homepage should return HTTP 200", async () => {
+test("Storefront homepage serves the ecommerce experience", async () => {
     const response = await request(app).get("/");
 
     assert.equal(response.status, 200);
+    assert.match(response.headers["content-type"], /text\/html/);
+    assert.match(response.text, /Studio Supply/);
+    assert.match(response.text, /product-grid/);
+    assert.match(response.text, /shopping bag/);
 });
 
-// Test 2: Homepage content
-test("Homepage should contain BashDeploy", async () => {
-    const response = await request(app).get("/");
-
-    assert.ok(response.text.includes("BashDeploy"));
-});
-
-// Test 3: Application health
 test("Health endpoint should return healthy status", async () => {
     const response = await request(app).get("/health");
 
@@ -27,7 +22,6 @@ test("Health endpoint should return healthy status", async () => {
     assert.equal(response.body.status, "healthy");
 });
 
-// Test 4: Version endpoint
 test("Version endpoint should return a valid version", async () => {
     const response = await request(app).get("/version");
 
@@ -37,4 +31,19 @@ test("Version endpoint should return a valid version", async () => {
         response.body.version,
         /^\d+\.\d+\.\d+$/
     );
+});
+
+test("Storefront styles and shopping interactions are served", async () => {
+    const [styles, store] = await Promise.all([
+        request(app).get("/styles.css"),
+        request(app).get("/store.js")
+    ]);
+
+    assert.equal(styles.status, 200);
+    assert.match(styles.headers["content-type"], /text\/css/);
+    assert.match(styles.text, /product-grid/);
+    assert.equal(store.status, 200);
+    assert.match(store.headers["content-type"], /javascript/);
+    assert.match(store.text, /renderProducts/);
+    assert.match(store.text, /updateCart/);
 });

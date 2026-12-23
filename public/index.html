@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f5f1">
+    <meta name="description" content="Thoughtful everyday objects, made to be kept. Shop the latest from Studio Supply.">
+    <title>Studio Supply — Objects for everyday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/store.js" defer></script>
+</head>
+<body>
+    <div class="announcement">A little something extra: complimentary shipping on orders over $75</div>
+    <header class="site-header">
+        <a class="wordmark" href="/" aria-label="Studio Supply home">STUDIO<span>SUPPLY</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#shop">Shop all</a>
+            <a href="#shop" data-nav-category="Home">Home</a>
+            <a href="#shop" data-nav-category="Accessories">Accessories</a>
+            <a href="#story">Our story</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-button search-toggle" type="button" aria-label="Search products" title="Search">⌕</button>
+            <button class="bag-button" type="button" aria-label="Open shopping bag">Bag <span class="bag-count" aria-live="polite">0</span></button>
+            <button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">GOOD THINGS, WELL MADE</p>
+                <h1 id="hero-title">Make room for<br><em>the everyday.</em></h1>
+                <p class="hero-description">Considered objects for slower mornings, softer spaces, and all the little moments in between.</p>
+                <a class="button button-dark" href="#shop">Find your everyday <span aria-hidden="true">↗</span></a>
+                <p class="hero-note"><span class="sparkle" aria-hidden="true">✳</span> Thoughtfully sourced. Made to last.</p>
+            </div>
+            <div class="hero-art" role="img" aria-label="A warm, sunlit still life of home objects">
+                <div class="hero-sticker"><span>THE<br>GOOD<br>STUFF</span><span aria-hidden="true">✳</span></div>
+                <div class="hero-caption">A softer kind of<br>daily ritual.</div>
+            </div>
+        </section>
+
+        <section class="shop-section" id="shop" aria-labelledby="shop-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE GOOD EDIT</p>
+                    <h2 id="shop-title">Little things, <em>lasting joy.</em></h2>
+                </div>
+                <p class="section-intro">Useful, beautiful, and always a pleasure to come home to.</p>
+            </div>
+            <div class="shop-toolbar">
+                <div class="category-list" role="group" aria-label="Filter products by category">
+                    <button class="filter-chip is-active" type="button" data-category="All" aria-pressed="true">Everything <span>08</span></button>
+                    <button class="filter-chip" type="button" data-category="Home" aria-pressed="false">Home</button>
+                    <button class="filter-chip" type="button" data-category="Accessories" aria-pressed="false">Accessories</button>
+                    <button class="filter-chip" type="button" data-category="Living" aria-pressed="false">Living</button>
+                </div>
+                <div class="shop-controls">
+                    <label class="search-field" id="search-field">
+                        <span class="sr-only">Search products</span>
+                        <input id="product-search" type="search" placeholder="Find something..." autocomplete="off">
+                    </label>
+                    <label class="sort-label" for="sort-products">Sort</label>
+                    <select id="sort-products" aria-label="Sort products">
+                        <option value="featured">Featured</option>
+                        <option value="low">Price: low to high</option>
+                        <option value="high">Price: high to low</option>
+                    </select>
+                </div>
+            </div>
+            <p class="results-count" aria-live="polite"></p>
+            <div class="product-grid" id="product-grid" aria-live="polite"></div>
+            <div class="empty-results" id="empty-results" hidden>
+                <span aria-hidden="true">✳</span>
+                <p>No little things found.</p>
+                <button class="text-button" type="button" id="clear-search">Clear your search</button>
+            </div>
+        </section>
+
+        <section class="story-section" id="story">
+            <div class="story-art" role="img" aria-label="Natural textures and everyday essentials"></div>
+            <div class="story-copy">
+                <p class="eyebrow">A NOTE FROM US</p>
+                <h2>Fewer things.<br><em>Better stories.</em></h2>
+                <p>We believe the things you use every day deserve a little more thought. So we seek out independent makers, honest materials, and timeless design — then bring them together in one happy place.</p>
+                <a href="#shop" class="text-link">A little more about us <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <p class="eyebrow">GOOD MAIL ONLY</p>
+            <h2>A small note, <em>now and then.</em></h2>
+            <p>New finds, thoughtful living, and a little treat for your first order.</p>
+            <form id="newsletter-form">
+                <label class="sr-only" for="email-address">Your email address</label>
+                <input id="email-address" type="email" placeholder="Your email address" required>
+                <button class="button button-dark" type="submit">Count me in <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="newsletter-message" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="wordmark" href="/" aria-label="Studio Supply home">STUDIO<span>SUPPLY</span></a>
+        <p>For the everyday, and every day.</p>
+        <span>© 2025 Studio Supply</span>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+        <div class="drawer-header">
+            <div><p class="eyebrow">YOUR LITTLE COLLECTION</p><h2 id="cart-title">Your bag <span class="drawer-count">(0)</span></h2></div>
+            <button class="icon-button close-drawer" type="button" aria-label="Close shopping bag">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty"><span aria-hidden="true">✳</span><p>Your bag is taking a little breather.</p><button class="button button-dark continue-shopping" type="button">Keep browsing</button></div>
+        <div class="cart-summary" id="cart-summary" hidden>
+            <p class="shipping-note">You’re <strong id="shipping-remaining">$75.00</strong> away from complimentary shipping.</p>
+            <div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+            <p class="tax-note">Taxes and shipping calculated at checkout.</p>
+            <button class="button button-dark checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+        </div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
